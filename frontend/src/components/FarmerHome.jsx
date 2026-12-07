@@ -1,4 +1,5 @@
 import { translate as t, displayName } from "../i18n";
+import SampleDemo from "./SampleDemo";
 import { formatDate, isHealthy } from "../utils/reportUtils";
 
 export default function FarmerHome({ language, backendState, diagnosisAvailable, diagnosisUnavailableReason, reports, reportsLoading, reportsError, onTakePhoto, onChoosePhoto, onNavigate }) {
@@ -24,6 +25,8 @@ export default function FarmerHome({ language, backendState, diagnosisAvailable,
       </div>
       <BotanicalArtwork backendState={backendState} diagnosisAvailable={diagnosisAvailable} text={text} />
     </section>
+
+    {!diagnosisAvailable && backendState === "degraded" && <SampleDemo language={language} />}
 
     <section className="field-process" aria-labelledby="process-title">
       <div className="field-section-heading">

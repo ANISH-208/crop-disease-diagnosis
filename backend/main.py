@@ -19,6 +19,7 @@ from fastapi.exceptions import RequestValidationError
 from backend import model
 from backend.alerts import create_alert, get_alert, get_alerts, get_connection, get_reports, link_report_to_alert, save_report, update_alert_status
 from backend.config import ALLOWED_ORIGINS, CONFIDENCE_THRESHOLD, DATABASE_PATH, EXPERT_API_KEY, MAX_IMAGE_PIXELS, MAX_UPLOAD_BYTES, REALTIME_AVAILABLE, UPLOAD_DIR
+from backend.demo import router as demo_router
 from backend.diagnosis import diagnose_image, disease_policy_status
 from backend.disease_data import DISEASE_DATA
 from backend.suitability import validator as suitability_validator
@@ -45,6 +46,7 @@ app = FastAPI(
     version="3.1.0",
     lifespan=lifespan,
 )
+app.include_router(demo_router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,

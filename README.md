@@ -38,6 +38,10 @@ There is no trained suitability model, negative image set, or evaluation report 
 
 The disease classifier also remains in uncertain mode until calibrated `CROP_DOCTOR_DISEASE_MIN_PROBABILITY` and `CROP_DOCTOR_DISEASE_MIN_MARGIN` values are supplied. The existing 80% expert-review threshold is not treated as a diagnosis acceptance threshold.
 
+### Portfolio sample
+
+When visitor photo checks are disabled but the API is online, the home page offers **Try a sample leaf**. It runs the packaged classifier on one fixed, attributed PlantVillage image and shows the model label alongside the dataset label. This is a demonstration of inference, not a new benchmark. The sample route cannot select visitor files, does not produce crop guidance, and does not create a report or alert. It does not change the separate requirements for enabling visitor uploads. See [image attribution](backend/demo_assets/README.md).
+
 ### Benchmark context
 
 The reported **99.04% accuracy**, **99.98% top-5 accuracy**, and **98.58% macro F1** are results on the held-out PlantVillage test set (5,545 images). They are **in-domain benchmark results**, not real-world field accuracy. Field images can differ in lighting, camera quality, crop variety, growth stage, and co-occurring symptoms.

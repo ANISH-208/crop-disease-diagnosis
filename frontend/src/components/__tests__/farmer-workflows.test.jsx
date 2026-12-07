@@ -59,6 +59,26 @@ describe("farmer photo workflows", () => {
     expect(props.onChoosePhoto).toHaveBeenCalledOnce();
   });
 
+  it("runs an explicitly labeled sample without uploading a photo", async () => {
+    const user = userEvent.setup();
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ status: "sample_result", expected_label: "Tomato: healthy", predicted_label: "Tomato: healthy" }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    try {
+      render(<FarmerHome {...homeProps({ diagnosisAvailable: false, backendState: "degraded" })} />);
+      expect(screen.getByRole("heading", { name: "Try a sample leaf" })).toBeInTheDocument();
+      expect(screen.getByText(/does not check your own photos/i)).toBeInTheDocument();
+      await user.click(screen.getByRole("button", { name: "Run sample" }));
+      expect(await screen.findByText("Model prediction:")).toBeInTheDocument();
+      expect(fetchMock.mock.calls[0][0]).toMatch(/\/demo\/sample$/);
+      expect(fetchMock.mock.calls[0][1].body).toBeUndefined();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("keeps the photo preview available and supports retake or replacement", async () => {
     const user = userEvent.setup();
     const file = new File(["photo"], "leaf.jpg", { type: "image/jpeg" });
