@@ -141,3 +141,12 @@ export async function diagnoseImage(file, { signal } = {}) {
   if (!response.ok) throw responseError(response, payload, "The crop photo could not be checked.");
   throw new ApiError("The diagnosis service returned an incomplete result.", { status: response.status, code: "invalid_response", payload });
 }
+
+export async function fetchSamplePrediction() {
+  const response = await request(`${API_URL}/demo/sample`);
+  const data = await readResponse(response, "The portfolio sample is unavailable.");
+  if (data.status !== "sample_result" || typeof data.predicted_label !== "string" || typeof data.expected_label !== "string") {
+    throw new ApiError("The sample service returned an incomplete result.", { code: "invalid_response" });
+  }
+  return data;
+}
